@@ -8,7 +8,7 @@ Mendelely will correct you files automatically.
 
 ## Transfer pdfs to plain txt
 
-```{r}
+```
 filenames <- "D:/R/Mendeley_PDF/Nature Genetics/filename.pdf"
 pdf2text_path <- "PATH/pdftotext.exe" ## space in the path is not allowed
 pdf_2_txt(filenames, pdf2text_path)
@@ -16,7 +16,7 @@ pdf_2_txt(filenames, pdf2text_path)
 
 ## build database
 
-```{r}
+```
 db_sci <- list(dest = "PATH/Mendeley_PDF/", myfiles = NULL, sents = NULL) # build a empty list comprising 3 elements. Assign path of the files saved by mendeley 
 db_sci$myfiles <- all_pdf("D:/R/Mendeley_PDF/") # save all the pdf file names in this element
 db_sci$sents <- db_txt(dest = db_sci$dest) %>% db_sent # processing the txt transfered from pdf files and spliting into single sentences
@@ -26,7 +26,7 @@ save(db_sci, file = "./data/db_sci_2018May04.rdata") # save database to local
 
 ## extract sentences /w 3 examples
 
-```{r}
+```
 ### 尾部随机
 word <- "SEM"; nf <- dsents(words = paste0("\\b", word, "\\w*"), sents = db_sci$sents, output = word, rm_pattern = "")
 ### 词尾相同+替换
@@ -39,12 +39,12 @@ word <- "as described in"; nf <- dsents(words = paste0(word, " \\w*ed"), sents =
 
 ## extract word
 
-```{r}
+```
 txts <- dwords(db_sci$sents,"outname")
 ```
 
 ## word frequency
 
-```{r}
+```
 word_freq(db_sci$sents, filepath = "PATH/word_freq.csv")
 ```
