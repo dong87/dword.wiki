@@ -14,7 +14,7 @@ gen_dir()
 
 You'd better to set your Mendelely following this image.
 
-![](../img/mendeley.png)
+![](https://github.com/dong87/dword/blob/master/img/mendeley.png)
 
 Mendelely will correct you files automatically.
 
