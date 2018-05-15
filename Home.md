@@ -7,6 +7,7 @@ install.packages("tidyverse", "stringi", "koRpus", "wordcloud2", "quanteda", "ht
 ## create folders
 
 ```{r}
+library(dword)
 gen_dir()
 ```
 
